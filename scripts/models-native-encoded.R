@@ -226,3 +226,49 @@ write_csv(
   both_results,
   "data/processed/native-encoding-results.csv"
 )
+
+
+# Makes simpler model names 
+# (N) means it uses native encoding
+simpler_results <- both_results
+simpler_results$Model <- c("XGBoost", "XGBoost (N)", "LightGBM", "LightGBM (N)")
+
+# Plots our RSME 
+ggplot(simpler_results, aes(x = Model, y = RMSE)) + 
+  geom_col(fill = c("blue", "red", "blue", "red")) + 
+  theme_minimal() + 
+  labs(y = "Test RMSE",
+       title = "Test RMSE vs Model", 
+       subtitle = "Native vs One Hot Encoding")
+
+ggsave(
+  "img/fig-native-comparison-rmse.png",
+  plot = get_last_plot(),
+)
+
+# Plots our models' MAE
+ggplot(simpler_results, aes(x = Model, y = MAE)) + 
+  geom_col(fill = c("blue", "red", "blue", "red")) + 
+  theme_minimal() + 
+  labs(y = "Test MAE",
+       title = "Test MAE vs Model", 
+       subtitle = "Native vs One Hot Encoding")
+
+ggsave(
+  "img/fig-native-comparison-mae.png",
+  plot = get_last_plot(),
+)
+
+# Plots our models' R^2
+ggplot(simpler_results, aes(x = Model, y = R2)) + 
+  geom_col(fill = c("blue", "red", "blue", "red")) + 
+  theme_minimal() + 
+  labs(y = "Test R2",
+       title = "Test R2 vs Model", 
+       subtitle = "Native vs One Hot Encoding") + 
+  coord_cartesian(ylim = c(0.95, 0.97))
+
+ggsave(
+  "img/fig-native-comparison-r2.png",
+  plot = get_last_plot(),
+)
