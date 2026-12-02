@@ -1,6 +1,6 @@
-# Vignette Gradient Boosting
-
 Gradient boosting with XGBoost and LightGBM: predicting used car prices in R
+
+# Vignette Gradient Boosting
 
 ## Contributors:
 
@@ -58,9 +58,11 @@ Both gradient boosting models substantially outperform the linear regression bas
 
 `xgboost-model.R` : Implements the initial XGBoost regression model and generates diagnostic visualizations.
 
-`gboost-tuning.R` : Performs hyperparameter tuning, early stopping, and evaluation of the tuned XGBoost model.
+`xgboost-tuning.R` : Performs hyperparameter tuning, early stopping, and evaluation of the tuned XGBoost model.
 
 `lightgbm-model.R` : Implements and evaluates LightGBM for comparison with XGBoost.
+
+`vignette-script.R` : Annotated end-to-end script that accompanies the primary vignette.
 
 ### Images
 
@@ -69,6 +71,8 @@ The `img/` directory contains figures generated throughout the analysis, includi
 ### Primary Vignette
 
 `vignette.qmd`: This is our primary document designed to guide readers through gradient boosting concepts and their implementation in R.
+
+- `vignette.html` : Rendered html of our primary document.
 
 ## Reference list
 
