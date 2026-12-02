@@ -1,7 +1,5 @@
 Gradient boosting with XGBoost and LightGBM: predicting used car prices in R
 
-# Vignette Gradient Boosting
-
 ## Contributors:
 
 Kaydon Lee, Kiera Doan, Phillip Tung Phi, Sami Gibson, Sid Revanuru
@@ -62,17 +60,17 @@ Both gradient boosting models substantially outperform the linear regression bas
 
 `lightgbm-model.R` : Implements and evaluates LightGBM for comparison with XGBoost.
 
-`vignette-script.R` : Annotated end-to-end script that accompanies the primary vignette.
-
 ### Images
 
 The `img/` directory contains figures generated throughout the analysis, including exploratory plots, actual versus predicted prices, learning curves, feature importance, and hyperparameter tuning visualizations.
 
-### Primary Vignette
+### Primary Vignette Documents
 
-`vignette.qmd`: This is our primary document designed to guide readers through gradient boosting concepts and their implementation in R.
+- [`vignette.qmd`](vignette.qmd): Primary how-to guide explaining gradient boosting and its implementation in R.
 
-- `vignette.html` : Rendered html of our primary document.
+- [`vignette.html`](vignette.html): Rendered version of the guide, including code, figures, and results. Download and open in a web browser to view the complete document.
+
+- [`scripts/vignette-script.R`](scripts/vignette-script.R): Annotated end-to-end script that reproduces the analysis presented in the vignette.
 
 ## Reference list
 
@@ -106,9 +104,12 @@ install.packages(c(
   "recipes",
   "xgboost",
   "lightgbm",
-  "scales"
+  "scales",
+  "knitr"
 ))
 ```
+
+This project uses the XGBoost 3.x R interface. Refer to the session information at the end of the rendered vignette for the software and package versions used in the original analysis.
 
 **Clone the repository:**
 
@@ -116,19 +117,22 @@ install.packages(c(
 git clone https://github.com/pstat-197a-fall2026/vignette-gradient-boosting.git
 ```
 
-Open `vignette-gradient-boosting.Rproj` in RStudio to establish the correct working directory.
+**Reproducing the Analysis**
 
-To reproduce the modeling analysis, run the following scripts from the repository's root directory:
+Open `vignette-gradient-boosting.Rproj` in RStudio and run the following command from the repository root:
 
-```         
-source("scripts/preprocessing.R")
-source("scripts/exploratory-analysis.R")
-source("scripts/baseline-model.R")
-source("scripts/xgboost-model.R")
-source("scripts/xgboost-tuning.R")
-source("scripts/lightgbm-model.R")
+``` r
+source("scripts/vignette-script.R")
 ```
 
-The modeling scripts automatically source the required data preparation and evaluation scripts. Hyperparameter tuning may be computationally intensive.
+This script reproduces the data preprocessing, exploratory analysis, model training, hyperparameter tuning, visualizations, and final model comparison presented in the vignette.
 
-Random seeds are specified throughout the analysis to support reproducibility.
+The hyperparameter tuning section is computationally intensive. Readers who do not wish to rerun the full analysis can consult the rendered HTML vignette.
+
+### Rendering the Vignette
+
+Open `vignette.qmd` in RStudio and select Render, or run the following command in Terminal:
+
+``` bash
+quarto render vignette.qmd
+```
