@@ -1,3 +1,42 @@
+# How to Use Gradient Boosting in R
+# Reproducible End-to-End Analysis
+
+library(tidyverse)
+library(recipes)
+library(xgboost)
+library(lightgbm)
+
+# Rebuild the cleaned dataset from raw files
+source("scripts/preprocessing.R")
+
+# Inspect the cleaned dataset
+print(dim(cars))
+print(head(cars, 5))
+
+# Create reproducible data partitions
+source("scripts/data-split.R")
+
+# Summarize partition sizes
+split_sizes <- tibble(
+  Dataset = c("Training", "Validation", "Test"),
+  Observations = c(
+    nrow(train_data),
+    nrow(validation_data),
+    nrow(test_data)
+  )
+)
+
+print(split_sizes)
+
+# Reproduce exploratory analysis
+source("scripts/exploratory-analysis.R")
+
+print(p1)
+print(p2)
+
+# Prepare predictors and evaluation metrics
+source("scripts/model-preparation.R")
+source("scripts/evaluation-metrics.R")
 source("scripts/baseline-model.R")
 
 # Review training and validation performance before comparing final test results.
